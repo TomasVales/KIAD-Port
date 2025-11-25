@@ -270,13 +270,7 @@ const translations = {
                 funFact: "Cofundador de KIAD",
                 expertise: ["Design Systems", "Project Planning", "Client UX"]
             },
-            {
-                name: "Máximo",
-                role: "Growth & Marketing Strategist",
-                specialty: "Estrategias para atraer clientes y hacer crecer la marca",
-                funFact: "Especialista en adquisición & funnels",
-                expertise: ["ADS & SEO", "LEAD Generation", "Copywriting"]
-            }
+           
         ]
 
     },
@@ -522,14 +516,7 @@ const translations = {
                 funFact: "Co-founder of KIAD",
                 expertise: ["Design Systems", "Project Planning", "Client UX"]
             },
-            {
-                name: "Máximo",
-                role: "Growth & Marketing Strategist",
-                specialty: "Client acquisition & brand growth strategies",
-                funFact: "Specialist in acquisition & funnels",
-                expertise: ["ADS & SEO", "LEAD Generation", "Copywriting"],
-
-            },
+           
 
         ]
 
@@ -775,13 +762,7 @@ const translations = {
                 funFact: "Cofundador da KIAD",
                 expertise: ["Design Systems", "Planejamento de Projetos", "Experiência do Usuário"]
             },
-            {
-                name: "Máximo",
-                role: "Growth & Marketing Strategist",
-                specialty: "Estratégias para atrair clientes e crescer a marca",
-                funFact: "Especialista em aquisição & funis",
-                expertise: ["ADS & SEO", "Geração de Leads", "Copywriting"]
-            }
+            
         ]
 
 
@@ -1029,13 +1010,7 @@ const translations = {
                 funFact: "Cofondateur de KIAD",
                 expertise: ["Systèmes de Design", "Planification de projet", "Expérience Utilisateur"]
             },
-            {
-                name: "Máximo",
-                role: "Stratège en Croissance & Marketing",
-                specialty: "Stratégies pour attirer des clients et développer la marque",
-                funFact: "Spécialiste en acquisition & funnels",
-                expertise: ["ADS & SEO", "Génération de leads", "Rédaction persuasive"]
-            }
+            
         ]
 
     },
@@ -1282,13 +1257,7 @@ const translations = {
                 funFact: "Mitbegründer von KIAD",
                 expertise: ["Design-Systeme", "Projektplanung", "UX für Kunden"]
             },
-            {
-                name: "Máximo",
-                role: "Wachstums- & Marketingstratege",
-                specialty: "Strategien zur Kundengewinnung & Markenwachstum",
-                funFact: "Spezialist für Akquise & Funnels",
-                expertise: ["ADS & SEO", "Lead-Generierung", "Copywriting"]
-            }
+           
         ]
     },
 };

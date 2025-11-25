@@ -268,57 +268,59 @@ export default function WhatWeDo() {
 
       {/* SECCIÓN DE EQUIPO MEJORADA */}
       <div className="max-w-7xl w-full py-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2
-              className="text-3xl md:text-4xl font-bold mb-4"
-              dangerouslySetInnerHTML={{ __html: t('whatWeDo_teamTitle') }}
-            />
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              {t('whatWeDo_teamSubtitle')}
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamData.map((member, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 text-center relative overflow-hidden group"
-              >
-                {/* Fondo animado */}
-                <div className="absolute inset-0 bg-gradient-to-br from-transparent via-gray-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                {/* Ícono/avatar */}
-                <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gray-700 to-gray-800 mb-4 flex items-center justify-center text-2xl border border-gray-600 group-hover:border-blue-400 transition-all">
-                  {icons[i]}
-                </div>
-
-                {/* Info principal */}
-                <h3 className="font-bold text-xl mb-1">{member.name}</h3>
-                <p className="text-blue-400 text-sm mb-2">{member.role}</p>
-                <p className="text-gray-300 text-sm mb-3">{member.specialty}</p>
-
-                {/* Hover con habilidades y fun fact */}
-                <div className="mt-4 pt-4 border-t border-gray-700/50 group-hover:border-gray-600 transition-all">
-                  <p className="text-xs text-gray-400 mb-3">{member.funFact}</p>
-                  <div className="flex flex-wrap justify-center gap-2">
-                    {member.expertise.map((skill, j) => (
-                      <span key={j} className="px-2 py-1 bg-gray-700/30 text-xs rounded-full text-gray-300">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center mb-16">
+          <h2
+            className="text-3xl md:text-4xl font-bold mb-4"
+            dangerouslySetInnerHTML={{ __html: t('whatWeDo_teamTitle') }}
+          />
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            {t('whatWeDo_teamSubtitle')}
+          </p>
         </div>
+
+        {/* CAMBIO 1: Usamos Flexbox + Justify Center en lugar de Grid */}
+        <div className="flex flex-wrap justify-center gap-8">
+          {teamData.map((member, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              // CAMBIO 2: Agregamos w-full sm:w-72 lg:w-80 para controlar el ancho de la tarjeta
+              className="bg-gray-800/50 p-6 rounded-xl border border-gray-700 text-center relative overflow-hidden group w-full sm:w-72 lg:w-80"
+            >
+              {/* Fondo animado */}
+              <div className="absolute inset-0 bg-gradient-to-br from-transparent via-gray-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+              {/* Ícono/avatar */}
+              <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gray-700 to-gray-800 mb-4 flex items-center justify-center text-2xl border border-gray-600 group-hover:border-blue-400 transition-all">
+                {icons[i]}
+              </div>
+
+              {/* Info principal */}
+              <h3 className="font-bold text-xl mb-1">{member.name}</h3>
+              <p className="text-blue-400 text-sm mb-2">{member.role}</p>
+              <p className="text-gray-300 text-sm mb-3">{member.specialty}</p>
+
+              {/* Hover con habilidades y fun fact */}
+              <div className="mt-4 pt-4 border-t border-gray-700/50 group-hover:border-gray-600 transition-all">
+                <p className="text-xs text-gray-400 mb-3">{member.funFact}</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {member.expertise.map((skill, j) => (
+                    <span key={j} className="px-2 py-1 bg-gray-700/30 text-xs rounded-full text-gray-300">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
       </div>
+    </div>
     </section>
   );
 } 

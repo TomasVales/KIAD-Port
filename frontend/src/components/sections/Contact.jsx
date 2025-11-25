@@ -48,7 +48,7 @@ function Contact() {
                             Email: <a href="mailto:info@kiad.dev" target='_blank' className="hover:underline">info@kiad.dev</a>
                         </p>
                         <p className="text-white/70 mt-4 text-[14px] md:text-lg max-w-md">
-                            Tel: <a href="https://api.whatsapp.com/send?phone=5491151455042" target='_blank' className="hover:underline">+54 9 11 5145-5042</a>
+                            Tel: <a href="https://api.whatsapp.com/send?phone=5491140466488" target='_blank' className="hover:underline">+54 9 11 4046-6488</a>
                         </p>
                     </div>
                 </div>

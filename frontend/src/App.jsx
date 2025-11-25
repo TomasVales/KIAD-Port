@@ -7,6 +7,7 @@ import Portfolio from './components/sections/Portfolio';
 import Contact from './components/sections/Contact';
 import Footer from './components/sections/Footer';
 import WhatWeDo from './components/sections/WhatWeDo';
+import WhatsAppBtn from './components/WhatsAppBtn';
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
       <Portfolio />
       <Contact />
       <Footer />
+      <WhatsAppBtn />
     </>
   )
 }
