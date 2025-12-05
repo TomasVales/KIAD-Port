@@ -1,0 +1,9 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://kiad.dev/sitemap.xml
+
+# Disallow admin or sensitive paths (if any in future)
+# Disallow: /admin/

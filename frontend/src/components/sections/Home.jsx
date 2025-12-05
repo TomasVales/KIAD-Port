@@ -1,6 +1,6 @@
 import React from 'react'
-import { useState, useEffect } from 'react';
 import { ThreeDMarquee } from '../3DMarquee'
+import { ButtonLink } from '../ui/Button'
 import powerfit from '../../assets/powerfit-landing.webp'
 import portfoliogonza from '../../assets/portfolio-gonza.webp'
 import portfoliotomi from '../../assets/portfolio-tomi.webp'
@@ -11,6 +11,7 @@ import illia from '../../assets/illia.webp'
 import eclipse from '../../assets/eclipse.webp'
 import automotora from '../../assets/automotora.webp'
 import { useLanguage } from '../../context/LanguageContext'
+import { useIsMobile } from '../../hooks'
 
 function Home() {
     const images = [
@@ -25,17 +26,8 @@ function Home() {
         portfoliotomi
     ];
 
-        const { t } = useLanguage();
-
-        const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-        useEffect(() => {
-            const handleResize = () => setWindowWidth(window.innerWidth);
-            window.addEventListener('resize', handleResize);
-            
-            return () => window.removeEventListener('resize', handleResize);
-        }, []);
-
-        const isMobile = windowWidth < 768;
+    const { t } = useLanguage();
+    const isMobile = useIsMobile();
     const displayedImages = isMobile ? images.slice(0, 6) : images;
 
     return (
@@ -50,10 +42,16 @@ function Home() {
                 <p className="text-sm sm:text-lg text-gray-200 font-semibold pt-8 animate-fade animate-delay-1500">
                     {t('paragraph')}
                 </p>
-                <div className="flex justify-center gap-4 mt-6">
-                    <a href="#services" className="bg-white text-black px-4 py-2 text-sm sm:text-lg md:px-6 md:py-3 rounded-full font-semibold hover:bg-gray-300 hover:scale-105 transition animate-fade animate-delay-1600"> 
+                <div className="flex justify-center gap-4 mt-6 animate-fade animate-delay-1600">
+                    <ButtonLink 
+                        href="#services" 
+                        variant="primary"
+                        size="md"
+                        className="text-sm sm:text-lg"
+                        ariaLabel={t('discoverServices')}
+                    >
                         {t('discoverServices')}
-                    </a>
+                    </ButtonLink>
                 </div>
             </div>
             

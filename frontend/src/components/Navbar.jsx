@@ -24,23 +24,26 @@ function Navbar() {
                         </span>
                     </a>
 
-                    <div className="hidden md:flex items-center space-x-8">
+                    <nav className="hidden md:flex items-center space-x-8" aria-label="Main navigation">
                     {['home', 'whoweare', 'services', 'portfolio', 'contact'].map((item) => (
                         <a
                         key={item}
                         href={`#${item}`}
-                        className="text-[13px] lg:text-[18px] relative group text-gray-300 hover:text-white"
+                        className="text-[13px] lg:text-[18px] relative group text-gray-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-950 rounded px-2 py-1"
                         >
                             {t(item)}
+                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span>
                         </a>
                     ))}
                     <LanguageSelector />
-                    </div>
+                    </nav>
                     <div className="flex md:hidden">
                     <button
                     onClick={toggleMenu}
-                    className="text-white focus:outline-none"
+                    className="text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-950 rounded p-1"
                     aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-menu"
                     >
                         {menuOpen ? <X size={28} /> : <Menu size={28} />}
                     </button>
@@ -49,13 +52,17 @@ function Navbar() {
                 </div>
             </div>
             {menuOpen && (
-                <div className="md:hidden bg-gray-950/95 backdrop-blur-lg border-t border-white/10">
+                <nav 
+                    id="mobile-menu" 
+                    className="md:hidden bg-gray-950/95 backdrop-blur-lg border-t border-white/10"
+                    aria-label="Mobile navigation"
+                >
                     <div className="flex flex-col items-center space-y-6 py-6">
                     {['home', 'whoweare', 'services', 'portfolio', 'contact'].map((item) => (
                     <a
                         key={item}
                         href={`#${item}`}
-                        className="nav-link text-gray-300"
+                        className="text-gray-300 hover:text-white transition-colors text-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-950 rounded px-3 py-2"
                         onClick={toggleMenu}
                     >
                         {t(item)}
@@ -63,7 +70,7 @@ function Navbar() {
                     ))}
                         <LanguageSelector />
                     </div>
-                </div>
+                </nav>
             )}
         </header>
     )
